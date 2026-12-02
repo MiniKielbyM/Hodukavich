@@ -21,7 +21,7 @@ motor rightFrontMotor(PORT18, gearSetting::ratio6_1, false);
 motor_group leftMotors(leftBackMotor, leftFrontMotor);
 motor_group rightMotors(rightBackMotor, rightFrontMotor);
 
-drivetrain myDrive(leftMotors, rightMotors, 319.19, 320, 40, mm, 1);
+drivetrain myDrive(leftMotors, rightMotors, 220, 251, 216, mm, 1);
 
 controller Controller1 = controller(primary);
 
