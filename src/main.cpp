@@ -14,14 +14,14 @@ using namespace vex;
 // A global instance of competition
 competition Competition;
 
-motor leftBackMotor(PORT4, gearSetting::ratio6_1, true);
-motor rightBackMotor(PORT3, gearSetting::ratio6_1, false);
-motor leftFrontMotor(PORT19, gearSetting::ratio6_1, true);
-motor rightFrontMotor(PORT18, gearSetting::ratio6_1, false);
+motor leftBackMotor(PORT19, gearSetting::ratio6_1, true);
+motor rightBackMotor(PORT20, gearSetting::ratio6_1, false);
+motor leftFrontMotor(PORT1, gearSetting::ratio6_1, true);
+motor rightFrontMotor(PORT2, gearSetting::ratio6_1, false);
 motor_group leftMotors(leftBackMotor, leftFrontMotor);
 motor_group rightMotors(rightBackMotor, rightFrontMotor);
 
-drivetrain myDrive(leftMotors, rightMotors, 220, 251, 216, mm, 1);
+drivetrain dt(leftMotors, rightMotors, 220, 251, 216, mm, 0.5);
 
 controller Controller1 = controller(primary);
 
@@ -38,9 +38,7 @@ controller Controller1 = controller(primary);
 /*---------------------------------------------------------------------------*/
 
 void pre_auton(void) {
-
-  // All activities that occur before the competition starts
-  // Example: clearing encoders, setting servo positions, ...
+  
 }
 
 /*---------------------------------------------------------------------------*/
@@ -54,9 +52,9 @@ void pre_auton(void) {
 /*---------------------------------------------------------------------------*/
 
 void autonomous(void) {
-  // ..........................................................................
-  // Insert autonomous user code here.
-  // ..........................................................................
+    dt.driveFor(forward, 5, inches);
+    wait(1, sec);
+    dt.driveFor(reverse, 5, inches);
 }
 
 /*---------------------------------------------------------------------------*/
@@ -74,8 +72,8 @@ void usercontrol(void) {
   while (1) {
 
     // Tank drive: each stick independently controls one side of the drivetrain.
-    leftMotors.spin(directionType::fwd, Controller1.Axis3.position(), percent);
-    rightMotors.spin(directionType::fwd, Controller1.Axis2.position(), percent);
+    leftMotors.spin(directionType::fwd, Controller1.Axis2.position(), percent);
+    rightMotors.spin(directionType::fwd, Controller1.Axis3.position(), percent);
 
     wait(20, msec); // Sleep the task for a short amount of time to
                     // prevent wasted resources.
