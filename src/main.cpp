@@ -8,16 +8,17 @@
 /*----------------------------------------------------------------------------*/
 
 #include "vex.h"
+#include <cmath>
 
 using namespace vex;
 
 // A global instance of competition
 competition Competition;
 
-motor leftBackMotor(PORT19, gearSetting::ratio6_1, true);
-motor rightBackMotor(PORT20, gearSetting::ratio6_1, false);
-motor leftFrontMotor(PORT1, gearSetting::ratio6_1, true);
-motor rightFrontMotor(PORT2, gearSetting::ratio6_1, false);
+motor leftBackMotor(PORT1, gearSetting::ratio6_1, false);
+motor rightBackMotor(PORT19, gearSetting::ratio6_1, true);
+motor leftFrontMotor(PORT20, gearSetting::ratio6_1, false);
+motor rightFrontMotor(PORT2, gearSetting::ratio6_1, true);
 motor_group leftMotors(leftBackMotor, leftFrontMotor);
 motor_group rightMotors(rightBackMotor, rightFrontMotor);
 
@@ -54,6 +55,8 @@ void pre_auton(void) {
 void autonomous(void) {
     dt.driveFor(forward, 5, inches);
     wait(1, sec);
+    dt.turnFor(turnType::left, 360, degrees);
+    wait(1, sec);
     dt.driveFor(reverse, 5, inches);
 }
 
@@ -72,8 +75,8 @@ void usercontrol(void) {
   while (1) {
 
     // Tank drive: each stick independently controls one side of the drivetrain.
-    leftMotors.spin(directionType::fwd, Controller1.Axis2.position(), percent);
-    rightMotors.spin(directionType::fwd, Controller1.Axis3.position(), percent);
+    leftMotors.spin(directionType::fwd, (abs(Controller1.Axis2.position()) / Controller1.Axis2.position()) * sqrt(pow(Controller1.Axis2.position(), 2) + pow(Controller1.Axis1.position(), 2)), percent);
+    rightMotors.spin(directionType::fwd, (abs(Controller1.Axis3.position()) / Controller1.Axis3.position()) * sqrt(pow(Controller1.Axis3.position(), 2) + pow(Controller1.Axis4.position(), 2)), percent);
 
     wait(20, msec); // Sleep the task for a short amount of time to
                     // prevent wasted resources.
